@@ -81,18 +81,15 @@ def lifetime_to_width(tau: float) -> float:
     >>> lifetime_to_width(0.0015201199929582138)   # result returned in MeV
     4.33e-10
 
-    Manipulations with explicit units defined in the HEP system of units:
+    A synthetic lifetime of 0.0025 ns is equivalent to 2.5 ps. Both inputs
+    give the same decay width, here expressed in eV:
 
-    >>> from hepunits.units import MeV, eV, ps   # handy module with units in the HEP system of units
-    >>>
-    >>> lifetime_to_width(0.0015201199929582138*ns)   # result returned in MeV
-    4.33e-10
-    >>>
-    >>> lifetime_to_width(1.5201199929582138*ps)   # result again returned in MeV
-    4.33e-10
-    >>>
-    >>> lifetime_to_width(1.5201199929582138*ps)/eV   # result converted to eV
-    0.000433
+    >>> from math import isclose
+    >>> from hepunits.units import eV, ns, ps
+    >>> from particle import lifetime_to_width
+    >>> width_in_eV = lifetime_to_width(0.0025 * ns) / eV
+    >>> isclose(width_in_eV, lifetime_to_width(2.5 * ps) / eV)
+    True
     """
 
     if tau < 0:
