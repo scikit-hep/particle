@@ -955,6 +955,11 @@ def test_lepton_number_all_sm_leptons() -> None:
         ("b~", Fraction(-1, 3)),
         ("t", Fraction(1, 3)),
         ("t~", Fraction(-1, 3)),
+        # Diquarks
+        ("(ud)(0)", Fraction(2, 3)),
+        ("(ud)(0)~", Fraction(-2, 3)),
+        ("(bb)(1)", Fraction(2, 3)),
+        ("(bb)(1)~", Fraction(-2, 3)),
         # Baryons
         ("p", 1),
         ("p~", -1),
@@ -998,6 +1003,13 @@ def test_baryon_number_all_baryons() -> None:
         assert p.baryon_number == -1
     for p in Particle.findall(lambda p: p.pdgid.is_meson):
         assert p.baryon_number == 0
+
+
+def test_baryon_number_all_diquarks() -> None:
+    for p in Particle.findall(lambda p: p.pdgid.is_diquark and p > 0):
+        assert p.baryon_number == Fraction(2, 3)
+    for p in Particle.findall(lambda p: p.pdgid.is_diquark and p < 0):
+        assert p.baryon_number == Fraction(-2, 3)
 
 
 @pytest.mark.parametrize(
@@ -1188,6 +1200,9 @@ def test_topness(name: str | int, topness: int) -> None:
         ("n", 1),
         ("Lambda", 0),
         ("Sigma+", 0),
+        # Diquarks
+        ("(ud)(0)", Fraction(2, 3)),
+        ("(sd)(0)", Fraction(-1, 3)),
     ],
 )
 def test_hypercharge(name: str, hypercharge: int | Fraction) -> None:

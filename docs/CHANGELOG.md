@@ -1,5 +1,10 @@
 # Changelog
 
+## WIP - UNRELEASED
+
+- `Particle` class and submodules:
+  - Fix `baryon_number` and `hypercharge` for diquarks, which now carry B = 2/3.
+
 ## Version 1.1.1
 
 November 17th, 2026
