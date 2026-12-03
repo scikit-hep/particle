@@ -7,13 +7,21 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "argparse",
+    "particle",
+    "particle.particle",
+    "particle.particle.particle",
+    "particle.pdgid",
+}
+
 import argparse
 import sys
 
-from . import __version__
-from .particle import Particle
-from .particle.particle import InvalidParticle, ParticleNotFound
-from .pdgid import PDGID
+from particle import __version__
+from particle.particle import Particle
+from particle.particle.particle import InvalidParticle, ParticleNotFound
+from particle.pdgid import PDGID
 
 
 def main() -> None:

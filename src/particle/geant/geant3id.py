@@ -14,6 +14,8 @@ follows the PDG rules, hence uses the standard PDG IDs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing"}
+
 from ..mcid import MCParticleID, _csv_to_pdg_map
 from ..typing import Self
 

@@ -194,6 +194,8 @@ mccabe.max-complexity = 24
 [tool.repo-review]
 ignore = ["RTD"]
 
+[tool.flake8-lazy.standalone]
+strict-typing = true
 
 [tool.pixi.project]
 name = "particle"

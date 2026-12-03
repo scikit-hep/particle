@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{__spec__.parent}.evtgen"}
+
 from typing import TYPE_CHECKING, Any
 
 from .evtgen import EvtGen2PDGNameMap, EvtGenName2PDGIDBiMap, PDG2EvtGenNameMap

@@ -68,6 +68,8 @@ Useful definitions within the naive quark model:
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{__spec__.parent}.functions", f"{__spec__.parent}.pdgid"}
+
 from .functions import (
     A,
     J,

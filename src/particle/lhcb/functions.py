@@ -5,6 +5,11 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.particle",
+    f"{__spec__.parent}.converters",
+}
+
 from ..particle import Particle
 from .converters import LHCbName2PDGIDBiMap
 

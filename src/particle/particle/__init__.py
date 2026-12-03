@@ -6,6 +6,13 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    f"{__spec__.parent}.enums",
+    f"{__spec__.parent}.kinematics",
+    f"{__spec__.parent}.particle",
+    f"{__spec__.parent}.utilities",
+}
+
 from .enums import Charge, Inv, Parity, SpinType, Status
 from .kinematics import lifetime_to_width, width_to_lifetime
 from .particle import InvalidParticle, Particle, ParticleNotFound

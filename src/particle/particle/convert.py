@@ -52,6 +52,20 @@ When you are done, you can save one or more of the tables:
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "collections.abc",
+    "datetime",
+    "io",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "warnings",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.pdgid",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
+    f"{__spec__.parent}.enums",
+}
+
 import datetime as dt
 import os
 import warnings

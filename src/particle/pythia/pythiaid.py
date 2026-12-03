@@ -9,6 +9,11 @@ Class representing a Pythia ID.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.pdgid",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
+}
+
 from ..mcid import MCParticleID
 from ..pdgid import PDGID
 from ..typing import Self

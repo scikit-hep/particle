@@ -30,6 +30,8 @@ List of available/defined literals:
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{__spec__.parent}.pdgid"}
+
 from .pdgid import PDGID
 
 # The mapping below is a frozen, generation-time copy of

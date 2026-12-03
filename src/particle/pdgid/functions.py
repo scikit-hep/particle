@@ -32,6 +32,8 @@ References
 
 from __future__ import annotations
 
+__lazy_modules__ = {"fractions"}
+
 from enum import IntEnum
 from fractions import Fraction
 from typing import SupportsInt

@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {"html.entities", "math", "re", "unicodedata"}
+
 import math
 import re
 import unicodedata
