@@ -1,5 +1,11 @@
 # Changelog
 
+## WIP
+
+- Data files:
+  - Fix the antiparticle flag of a(4)(1970)+ and pi(2)(1880)+, so their antiparticles
+    a(4)(1970)- and pi(2)(1880)- are found, and add the missing pi(2)(1880)- to the 2026 table.
+
 ## Version 1.1.1
 
 November 17th, 2026
