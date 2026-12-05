@@ -6,6 +6,15 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    f"{__spec__.parent}.corsika",
+    f"{__spec__.parent}.geant",
+    f"{__spec__.parent}.particle.enums",
+    f"{__spec__.parent}.pdgid",
+    f"{__spec__.parent}.pythia",
+    f"{__spec__.parent}.version",
+}
+
 import sys
 
 from .corsika import Corsika7ID

@@ -9,6 +9,8 @@ Functions relevant to particle kinematics.
 
 from __future__ import annotations
 
+__lazy_modules__ = {"hepunits.constants", "hepunits.units"}
+
 from hepunits.constants import hbar
 from hepunits.units import MeV, ns
 

@@ -6,6 +6,15 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "contextlib",
+    "csv",
+    "warnings",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.exceptions",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
+}
+
 import contextlib
 import csv
 import warnings

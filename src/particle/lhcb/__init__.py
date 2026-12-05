@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{__spec__.parent}.converters", f"{__spec__.parent}.functions"}
+
 from .converters import LHCbName2PDGIDBiMap
 from .functions import from_lhcb_name, to_lhcb_name
 

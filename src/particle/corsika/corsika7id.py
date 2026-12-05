@@ -13,6 +13,13 @@ Corsika8 uses Geant3 Particle IDs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.exceptions",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.particle.particle",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.pdgid",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
+}
+
 from ..exceptions import MatchingIDNotFound
 from ..mcid import MCParticleID, _csv_to_pdg_map
 from ..particle.particle import InvalidParticle, Particle

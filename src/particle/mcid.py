@@ -9,6 +9,16 @@ Base class for particle identification codes used by Monte Carlo programs.
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "collections.abc",
+    "csv",
+    "typing",
+    f"{__spec__.parent}",
+    f"{__spec__.parent}.exceptions",
+    f"{__spec__.parent}.pdgid",
+    f"{__spec__.parent}.typing",
+}
+
 import csv
 from collections.abc import Mapping
 from typing import ClassVar

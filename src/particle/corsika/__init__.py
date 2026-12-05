@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {f"{__spec__.parent}.corsika7id"}
+
 from .corsika7id import Corsika7ID
 
 __all__ = ("Corsika7ID",)

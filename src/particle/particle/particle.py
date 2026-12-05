@@ -6,6 +6,22 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {
+    "collections.abc",
+    "contextlib",
+    "copy",
+    "csv",
+    "fractions",
+    "hepunits.constants",
+    "typing",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.converters.evtgen",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.pdgid.functions",
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
+    f"{__spec__.parent}.kinematics",
+    f"{__spec__.parent}.utilities",
+}
+
 # Python standard library
 import contextlib
 import csv
