@@ -1,5 +1,10 @@
 # Changelog
 
+## WIP, UNRELEASED
+
+- Data files:
+  - Fix the antiparticle flag of a(4)(1970)+ and pi(2)(1880)+ to include the charge-conjugate minus particle.
+
 ## Version 1.1.1
 
 November 17th, 2026
