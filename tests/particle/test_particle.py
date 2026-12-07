@@ -575,7 +575,8 @@ def test_charged_particle_conjugation_consistency() -> None:
     """No charged particle can be its antiparticle."""
     n_inconsistencies = sum(
         Particle.from_pdgid(p.pdgid).is_self_conjugate
-        for p in Particle.all() if p.charge != 0
+        for p in Particle.all()
+        if p.charge != 0
     )
 
     assert n_inconsistencies == 0
