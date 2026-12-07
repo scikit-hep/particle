@@ -555,7 +555,7 @@ def test_is_self_conjugate(pid: int, is_self_conjugate: bool) -> None:
     assert particle.is_self_conjugate == is_self_conjugate
 
 
-def test_self_conjugation_consistenty() -> None:
+def test_self_conjugation_consistency() -> None:
     """
     The logic implemented in ``Particle.invert()`` and ``Particle.is_self_conjugate``
     should be consistent. In other words, the inverse of
@@ -566,6 +566,16 @@ def test_self_conjugation_consistenty() -> None:
         (p.anti_flag == Inv.ChargeInv and p.three_charge == Charge.o)
         and not p.is_self_conjugate
         for p in Particle.all()
+    )
+
+    assert n_inconsistencies == 0
+
+
+def test_charged_particle_conjugation_consistency() -> None:
+    """No charged particle can be its antiparticle."""
+    n_inconsistencies = sum(
+        Particle.from_pdgid(p.pdgid).is_self_conjugate
+        for p in Particle.all() if p.charge != 0
     )
 
     assert n_inconsistencies == 0
