@@ -65,7 +65,7 @@ def main() -> None:
                     particles = [Particle.from_pdgid(value)]
                 else:
                     particles = Particle.findall(cand)
-            except InvalidParticle, ParticleNotFound:
+            except (InvalidParticle, ParticleNotFound):
                 particles = []
 
             if not particles:
