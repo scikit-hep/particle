@@ -130,9 +130,10 @@ class PDGIDsEnum(IntEnum):
     # Dyons
     DyonSameMagElecChargeSign = 4110010
     DyonOppositeMagElecChargeSign = 4120010
-    # Di-quarks
+    # Diquarks
     DD1 = 1103
     SD0 = 3101
+    BC1bar = -5403
     # Hidden Valley particles
     HV_gv = 4900021
     # Nuclei
