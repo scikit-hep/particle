@@ -683,7 +683,7 @@ spin_type_classification = (
     (329, SpinType.Unknown),  # K*_4(2045)+
     # Baryons aren't assigned a SpinType
     (2212, SpinType.NonDefined),  # proton
-    # Diquarks aren't assigned a SpinType
+    # Diquarks
     (2101, SpinType.Unknown),  # (ud)(0)
     (-5403, SpinType.Unknown),  # (bc)(1)~
 )

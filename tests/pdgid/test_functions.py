@@ -85,6 +85,7 @@ def test_charge() -> None:
     assert charge(PDGIDs.Technetium99m) == +43
     assert charge(PDGIDs.DD1) == Fraction(-2, 3)
     assert charge(PDGIDs.SD0) == Fraction(-2, 3)
+    assert charge(PDGIDs.BC1bar) == Fraction(-1, 3)
     assert charge(PDGIDs.Invalid1) is None
     assert charge(PDGIDs.Invalid2) is None
 
@@ -101,6 +102,7 @@ def test_three_charge() -> None:
     assert three_charge(PDGIDs.Lb) == 0
     assert three_charge(PDGIDs.DD1) == -2
     assert three_charge(PDGIDs.SD0) == -2
+    assert three_charge(PDGIDs.BC1bar) == -1
     assert three_charge(PDGIDs.R0_1000017) == 0
     assert three_charge(PDGIDs.Invalid1) is None
     assert three_charge(PDGIDs.Invalid2) is None
@@ -445,7 +447,7 @@ def test_is_nucleus() -> None:
 
 
 def test_is_diquark() -> None:
-    _diquarks = (PDGIDs.DD1, PDGIDs.SD0)
+    _diquarks = (PDGIDs.DD1, PDGIDs.SD0, PDGIDs.BC1bar)
     _non_diquarks = [pid for pid in PDGIDs if pid not in _diquarks]
     for pid in _diquarks:
         assert is_diquark(pid)
@@ -571,6 +573,7 @@ def test_has_down() -> None:
     assert has_down(PDGIDs.Lb)
     assert has_down(PDGIDs.DD1)
     assert has_down(PDGIDs.SD0)
+    assert not has_down(PDGIDs.BC1bar)
     assert not has_down(PDGIDs.Invalid1)
     assert not has_down(PDGIDs.Invalid2)
 
@@ -597,6 +600,7 @@ def test_has_up() -> None:
     assert has_up(PDGIDs.Lb)
     assert not has_up(PDGIDs.DD1)
     assert not has_up(PDGIDs.SD0)
+    assert not has_up(PDGIDs.BC1bar)
     assert not has_up(PDGIDs.Invalid1)
     assert not has_up(PDGIDs.Invalid2)
 
@@ -623,6 +627,7 @@ def test_has_strange() -> None:
     assert not has_strange(PDGIDs.Lb)
     assert not has_strange(PDGIDs.DD1)
     assert has_strange(PDGIDs.SD0)
+    assert not has_strange(PDGIDs.BC1bar)
     assert not has_strange(PDGIDs.Invalid1)
     assert not has_strange(PDGIDs.Invalid2)
 
@@ -643,6 +648,7 @@ def test_has_charm() -> None:
         PDGIDs.Tcc1_4430_plus,
         PDGIDs.Pcc_4312_plus,
         PDGIDs.AntiPcc_4312_minus,
+        PDGIDs.BC1bar,
     )
     _without_charm_content = [pid for pid in PDGIDs if pid not in _with_charm_content]
     for pid in _with_charm_content:
@@ -663,6 +669,7 @@ def test_has_bottom() -> None:
         PDGIDs.BcPlus,
         PDGIDs.Lb,
         PDGIDs.Tbb1_10610_0,
+        PDGIDs.BC1bar,
     )
     _without_bottom_content = [pid for pid in PDGIDs if pid not in _with_bottom_content]
     for pid in _with_bottom_content:
