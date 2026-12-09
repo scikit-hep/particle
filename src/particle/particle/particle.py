@@ -752,9 +752,9 @@ class Particle:
     @property
     def spin_type(self) -> SpinType:
         """
-        Access the SpinType enum.
+        Access the `SpinType` enum.
 
-        Note that this is relevant for bosons only. SpinType.NonDefined is returned otherwise.
+        Note that this is relevant for bosons only. `SpinType.NonDefined` is returned otherwise.
         """
         # Non-valid or non-standard PDG IDs
         if self.pdgid.j_spin is None:
@@ -794,6 +794,7 @@ class Particle:
         :math:`B = A`, the mass number (:math:`B = -A` for anti-nuclei).
         Quarks, and their SUSY partners the squarks, carry a fractional baryon number
         of :math:`+1/3` (anti(s)quarks :math:`-1/3`),
+        diquarks carry :math:`+2/3` (anti-diquarks :math:`-2/3`),
         which is returned as a `~fractions.Fraction` so that the value stays exact;
         all other cases return a plain `int`. Everything else
         (mesons, leptons, gauge bosons, ...) has :math:`B = 0`.
@@ -809,6 +810,8 @@ class Particle:
             return -A
         if self.pdgid.is_quark or self.pdgid.is_squark:
             return Fraction(1, 3) if self.pdgid > 0 else Fraction(-1, 3)
+        if self.pdgid.is_diquark:
+            return Fraction(2, 3) if self.pdgid > 0 else Fraction(-2, 3)
         return 0
 
     @property
