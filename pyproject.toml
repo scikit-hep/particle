@@ -150,6 +150,8 @@ messages_control.disable = [
     "wrong-import-position",
 ]
 
+[tool.ruff]
+target-version = "py314"
 
 [tool.ruff.lint]
 extend-select = [
