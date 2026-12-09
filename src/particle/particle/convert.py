@@ -262,9 +262,13 @@ def get_from_pdg_extended(
             r"^(\\mathrm{|)([a-zA-Z\\][a-zA-Z]*)", r"\1\\overline{\2}", regex=True
         ),
     )
+    # Deal with diquark names
+    bs = "\\"
     pdg_table_inv.Latex = pdg_table_inv.Latex.str.replace(
         r"^\(([duscbt]+)\)(_\{[^}]+\})",
-        lambda m: f"({''.join(r'\overline{%s}' % c for c in m.group(1))}){m.group(2)}",
+        lambda m: (  # Can be simplified with Python > 3.11
+            f"({''.join(f'{bs}overline{{{c}}}' for c in m.group(1))}){m.group(2)}"
+        ),
         regex=True,
     )
     pdg_table_inv.Latex = (
