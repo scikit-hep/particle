@@ -30,6 +30,7 @@ possibilities_1 = (
     ("D(2)*(2460)+", "D_2st_2460_plus", False),
     ("B(s2)*(5840)0", "B_s2st_5840_0", False),
     ("(dd)(1)", "dd_1", False),
+    ("(bc)(0)~", "bc_0_bar", False),
     # Nuclei
     ("H4", "H4", True),
     ("He4", "He4", True),
