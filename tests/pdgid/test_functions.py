@@ -872,8 +872,8 @@ def test_JSL_badly_known_mesons() -> None:
 
 
 def test_J_non_mesons() -> None:
-    # TODO:  test special particles, supersymmetric particles, R-hadrons, di-quarks, nuclei and pentaquarks
-    _J_eq_0 = (PDGIDs.STildeL, PDGIDs.CTildeR)
+    # TODO:  test special particles, supersymmetric particles, R-hadrons, nuclei and pentaquarks
+    _J_eq_0 = (PDGIDs.SD0, PDGIDs.STildeL, PDGIDs.CTildeR)
 
     _J_eq_1 = (
         PDGIDs.Gluon,
@@ -884,6 +884,8 @@ def test_J_non_mesons() -> None:
         PDGIDs.Upsilon_1S,
         PDGIDs.Upsilon_4S,
         PDGIDs.K1_1270_0,
+        PDGIDs.DD1,
+        PDGIDs.BC1bar,
     )
     _J_eq_1over2 = (
         PDGIDs.Electron,
