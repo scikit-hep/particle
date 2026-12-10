@@ -1,9 +1,19 @@
 # Changelog
 
-## WIP, UNRELEASED
+## Version 1.1.2
+
+December 10th, 2026
 
 - Data files:
+  - Add parity information for various mesons.
   - Fix the antiparticle flag of a(4)(1970)+ and pi(2)(1880)+ to include the charge-conjugate minus particle.
+  - Add test to avoid the issue in the future.
+- `Particle` and `PDGID` classes and submodules:
+  - Fully (hopefully) support diquarks (with tests).
+- Miscellaneous:
+  - Adopt lazy imports via flake8-lazy.
+- Tests and CI:
+  - Updates to pre-commit hooks and CI YAML files.
 
 ## Version 1.1.1
 
