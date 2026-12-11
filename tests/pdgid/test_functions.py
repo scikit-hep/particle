@@ -944,9 +944,9 @@ def test_J_non_mesons() -> None:
         assert j_spin(pid) == 4
     for pid in _invalid_pdgids:
         assert j_spin(pid) is None
-    for pid in _J_eq_None:
-        assert j_spin(pid) is None
-        assert J(pid) is None
+    for code in _J_eq_None:
+        assert j_spin(code) is None
+        assert J(code) is None
     # Alternative ID=9 for the gluon in codes for glueballs to allow a notation in close analogy with that of hadrons
     assert j_spin(9) == 3
 
