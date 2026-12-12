@@ -852,7 +852,7 @@ def j_spin(pdgid: PDGID_TYPE) -> int | None:
                 return 3
             if fund == 25:
                 return 1
-            return None
+        return None
     if abs(int(pdgid)) in {1000000010, 1000010010}:  # neutron, proton
         return 2
     if _extra_bits(pdgid) > 0:
@@ -863,7 +863,8 @@ def j_spin(pdgid: PDGID_TYPE) -> int | None:
         return None
     if pdgid in {130, 310}:
         return 1  # Special cases of the KS and KL !
-    return abspid(pdgid) % 10
+    # A last digit of 0 does not encode a spin (2J+1 >= 1), e.g. for the pomeron
+    return abspid(pdgid) % 10 or None
 
 
 def J(pdgid: PDGID_TYPE) -> Fraction | None:

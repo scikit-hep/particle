@@ -919,7 +919,20 @@ def test_J_non_mesons() -> None:
     _J_eq_3over2 = (PDGIDs.OmegaMinus, PDGIDs.Gravitino)
     _invalid_pdgids = (PDGIDs.Invalid1, PDGIDs.Invalid2)
     # cases not dealt with in the code, where None is returned
-    _J_eq_None = (PDGIDs.TauPrime, PDGIDs.BPrimeQuark, PDGIDs.TPrimeQuark)
+    _J_eq_None = (
+        PDGIDs.TauPrime,
+        PDGIDs.BPrimeQuark,
+        PDGIDs.TPrimeQuark,
+        # the last digit nJ = 2J+1 is 0, which encodes no spin
+        PDGIDs.Reggeon,
+        PDGIDs.Pomeron,
+        PDGIDs.Odderon,
+        # SUSY partners of particles whose spin is not dealt with
+        1000017,
+        1000019,
+        1000020,
+        2000038,
+    )
 
     for pid in _J_eq_0:
         assert j_spin(pid) == 1
@@ -931,8 +944,9 @@ def test_J_non_mesons() -> None:
         assert j_spin(pid) == 4
     for pid in _invalid_pdgids:
         assert j_spin(pid) is None
-    for pid in _J_eq_None:
-        assert j_spin(pid) is None
+    for code in _J_eq_None:
+        assert j_spin(code) is None
+        assert J(code) is None
     # Alternative ID=9 for the gluon in codes for glueballs to allow a notation in close analogy with that of hadrons
     assert j_spin(9) == 3
 
