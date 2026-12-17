@@ -919,7 +919,7 @@ def test_J_non_mesons() -> None:
     _J_eq_3over2 = (PDGIDs.OmegaMinus, PDGIDs.Gravitino)
     _invalid_pdgids = (PDGIDs.Invalid1, PDGIDs.Invalid2)
     # cases not dealt with in the code, where None is returned
-    _J_eq_None = (
+    _J_eq_None: tuple[int, ...] = (
         PDGIDs.TauPrime,
         PDGIDs.BPrimeQuark,
         PDGIDs.TPrimeQuark,
