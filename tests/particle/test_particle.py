@@ -180,6 +180,40 @@ def test_from_name() -> None:
     assert p.name == "pi+"
 
 
+@pytest.mark.parametrize(
+    ("name", "expected_pdgid"),
+    [
+        ("psi(4040)", 9000443),
+        ("psi(4160)", 9010443),
+        ("psi(4415)", 9020443),
+    ],
+)
+def test_from_name_preferred_pdgid(name: str, expected_pdgid: int) -> None:
+    p = Particle.from_name(name)
+    assert p.pdgid == expected_pdgid
+    assert p.mass is not None
+    assert p == Particle.from_evtgen_name(name)
+
+
+def test_from_name_ambiguous_custom_table() -> None:
+    import io
+
+    dup_csv = (
+        "ID,Mass,MassUpper,MassLower,Width,WidthUpper,WidthLower,"
+        "I,G,P,C,Anti,Charge,Rank,Status,Name,Quarks,Latex\n"
+        "1,4.7,0.07,0.07,-1,-1,-1,1/2,5,1,5,1,-1,0,0,dup,d,dup_1\n"
+        "2,2.16,0.07,0.07,-1,-1,-1,1/2,5,1,5,1,2,0,0,dup,u,dup_2\n"
+    )
+    try:
+        Particle.load_table(io.StringIO(dup_csv), _name="dup_test.csv")
+        with pytest.raises(
+            ParticleNotFound, match="Name 'dup' matches 2 particles"
+        ):
+            _ = Particle.from_name("dup")
+    finally:
+        Particle.load_table()
+
+
 def test_from_name_ParticleNotFound() -> None:
     """
     Exception raised because the name given matches all pions,
@@ -465,7 +499,7 @@ def test_load_table_append_true_no_duplicate_on_fresh_state() -> None:
 
 @pytest.mark.parametrize(
     "name",
-    ["p", "n", "p~", "n~"],
+    ["p", "n", "p~", "n~", "psi(4040)"],
 )
 def test_from_name_special_particles_partinotfound_on_empty_table(
     name: str,

@@ -88,6 +88,19 @@ for pdgid1, pdgid2 in _NON_UNIQUE_PDGIDS.items():
     _PREFERRED_PDGID[pdgid1] = sign * min(abs(pdgid1), abs(pdgid2))
     _PREFERRED_PDGID[pdgid2] = _PREFERRED_PDGID[pdgid1]
 
+# Names shared by multiple entries in the particle table (e.g. nucleon quark/nucleus
+# IDs and psi states keeping both legacy and updated PDG IDs), mapped to the
+# preferred PDG ID for `Particle.from_name`.
+_PREFERRED_NAME_PDGID = {
+    "p": _PREFERRED_PDGID[2212],
+    "n": _PREFERRED_PDGID[2112],
+    "p~": _PREFERRED_PDGID[-2212],
+    "n~": _PREFERRED_PDGID[-2112],
+    "psi(4040)": 9000443,
+    "psi(4160)": 9010443,
+    "psi(4415)": 9020443,
+}
+
 
 def _isospin_converter(isospin: str) -> Fraction | None:
     vals: dict[str | None, Fraction | None] = {
@@ -1203,23 +1216,25 @@ C (charge parity) = {C:<6}  I (isospin)       = {self.I!s:<7}  G (G-parity)     
         ParticleNotFound
             If no particle matches the input name uniquely and exactly.
         """
-        # special handling for the particles with two possible pdgids
-        if name in {"p", "n", "p~", "n~"}:
-
-            def find_preferred_id(p: Self) -> bool:
-                return int(p.pdgid) in _PREFERRED_PDGID.values()
-
-            result = next(filter(find_preferred_id, cls.finditer(name=name)), None)
+        preferred_pdgid = _PREFERRED_NAME_PDGID.get(name)
+        if preferred_pdgid is not None:
+            result = next(
+                (p for p in cls.finditer(name=name) if int(p.pdgid) == preferred_pdgid),
+                None,
+            )
             if result is None:
                 raise ParticleNotFound(f"Could not find name {name!r}")
             return result
-        try:
-            (particle,) = cls.finditer(
-                name=name
-            )  # throws an error if < 1 or > 1 particle is found
-            return particle
-        except ValueError:
-            raise ParticleNotFound(f"Could not find name {name!r}") from None
+        matches = list(cls.finditer(name=name))
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            pdgids = ", ".join(str(int(p.pdgid)) for p in matches)
+            raise ParticleNotFound(
+                f"Name {name!r} matches {len(matches)} particles ({pdgids}); "
+                "use Particle.from_pdgid"
+            )
+        raise ParticleNotFound(f"Could not find name {name!r}")
 
     @classmethod
     def from_evtgen_name(cls, name: str) -> Self:
