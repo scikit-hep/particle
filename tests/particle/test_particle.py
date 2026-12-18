@@ -206,9 +206,7 @@ def test_from_name_ambiguous_custom_table() -> None:
     )
     try:
         Particle.load_table(io.StringIO(dup_csv), _name="dup_test.csv")
-        with pytest.raises(
-            ParticleNotFound, match="Name 'dup' matches 2 particles"
-        ):
+        with pytest.raises(ParticleNotFound, match="Name 'dup' matches 2 particles"):
             _ = Particle.from_name("dup")
     finally:
         Particle.load_table()
