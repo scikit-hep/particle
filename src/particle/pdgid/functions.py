@@ -456,9 +456,12 @@ def is_tetraquark(pdgid: PDGID_TYPE) -> bool:
     if not (nq1 >= nq2 and nq3 >= nq4):
         return False
 
-    if nq1 > nq3 or nq2 > nq4:
-        return True
-    return nq1 == nq3 and nq2 == nq4
+    if nq1 != nq3:
+        return nq1 > nq3
+    if nq2 != nq4:
+        return nq2 > nq4
+    # Flavour-diagonal states are particles only
+    return int(pdgid) > 0
 
 
 def is_pentaquark(pdgid: PDGID_TYPE) -> bool:
