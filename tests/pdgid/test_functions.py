@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
+import pytest
 from pdgids import PDGIDsEnum as PDGIDs
 
 from particle.pdgid import (
@@ -320,6 +321,28 @@ def test_is_tetraquark() -> None:
     _non_tetraquarks = [pid for pid in PDGIDs if pid not in _tetraquarks]
     for pid in _non_tetraquarks:
         assert not is_tetraquark(pid)
+
+
+@pytest.mark.parametrize(
+    ("pid", "expected"),
+    [
+        (100430411, True),
+        (-100430411, True),
+        (100440421, True),
+        (-100440421, True),
+        (100420423, True),
+        (-100420423, False),
+        (100330411, False),
+        (-100330411, False),
+        (100440331, True),
+        (100410441, False),
+    ],
+)
+def test_is_tetraquark_sorting(pid: int, expected: bool) -> None:
+    """The quarks must be sorted with nq1 >= nq3, and nq2 >= nq4 if nq1 = nq3,
+    and flavour-diagonal states must have a positive ID."""
+    assert is_tetraquark(pid) is expected
+    assert is_valid(pid) is expected
 
 
 def test_tetraquarks_are_mesons() -> None:
