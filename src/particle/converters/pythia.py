@@ -10,7 +10,9 @@ from ..pdgid import PDGID
 from ..pythia import PythiaID
 from .bimap import _DeprecatedBiMap
 
-Pythia2PDGIDBiMap = _DeprecatedBiMap(PDGID, PythiaID, name="Pythia2PDGIDBiMap")
+Pythia2PDGIDBiMap: _DeprecatedBiMap[PDGID, PythiaID] = _DeprecatedBiMap(
+    PDGID, PythiaID, name="Pythia2PDGIDBiMap"
+)
 Pythia2PDGIDBiMap.__doc__ = """
 Bi-bidirectional map between PDG and Pythia IDs.
 

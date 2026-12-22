@@ -266,8 +266,8 @@ class DirectionalMap(Mapping[A, B], Generic[A, B]):
             Input mapping as a dictionary.
         """
 
-        self.name_A = name_A.upper()
-        self.name_B = name_B.upper()
+        self.name_A: str = name_A.upper()
+        self.name_B: str = name_B.upper()
 
         self._map = map
 

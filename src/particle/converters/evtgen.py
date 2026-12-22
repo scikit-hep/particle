@@ -10,7 +10,7 @@ from .. import data
 from ..pdgid import PDGID
 from .bimap import BiMap, DirectionalMap, DirectionalMaps
 
-EvtGenName2PDGIDBiMap = BiMap(
+EvtGenName2PDGIDBiMap: BiMap[PDGID, str] = BiMap(
     PDGID,
     str,
     converters=(int, str),
@@ -54,5 +54,4 @@ Examples
 'J/psi(1S)'
 """
 
-del BiMap
 del DirectionalMaps
