@@ -5,12 +5,15 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = {"importlib.resources.abc"}
+
 from importlib import resources
+from importlib.resources.abc import Traversable
 
 __all__ = ("basepath",)
 
 
-basepath = resources.files(__name__)
+basepath: Traversable = resources.files(__name__)
 
 
 def __dir__() -> tuple[str, ...]:

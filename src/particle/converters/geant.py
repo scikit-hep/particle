@@ -10,7 +10,9 @@ from ..geant import Geant3ID
 from ..pdgid import PDGID
 from .bimap import _DeprecatedBiMap
 
-Geant2PDGIDBiMap = _DeprecatedBiMap(PDGID, Geant3ID, name="Geant2PDGIDBiMap")
+Geant2PDGIDBiMap: _DeprecatedBiMap[PDGID, Geant3ID] = _DeprecatedBiMap(
+    PDGID, Geant3ID, name="Geant2PDGIDBiMap"
+)
 Geant2PDGIDBiMap.__doc__ = """
 Bi-bidirectional map between PDG and Geant3 IDs.
 

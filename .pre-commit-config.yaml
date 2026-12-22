@@ -48,6 +48,13 @@ repos:
         additional_dependencies:
           [attrs>=22.2.0, hepunits>=2.2.0, pytest, pytest-benchmark]
 
+  - repo: https://github.com/pyrefly-org/pyrefly-pre-commit
+    rev: 1.5.3
+    hooks:
+      - id: pyrefly-coverage-check
+        files: ^src/
+        args: [--public-only, src/particle]
+
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.3
     hooks:

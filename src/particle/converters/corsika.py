@@ -10,7 +10,9 @@ from ..corsika import Corsika7ID
 from ..pdgid import PDGID
 from .bimap import _DeprecatedBiMap
 
-Corsika72PDGIDBiMap = _DeprecatedBiMap(PDGID, Corsika7ID, name="Corsika72PDGIDBiMap")
+Corsika72PDGIDBiMap: _DeprecatedBiMap[PDGID, Corsika7ID] = _DeprecatedBiMap(
+    PDGID, Corsika7ID, name="Corsika72PDGIDBiMap"
+)
 Corsika72PDGIDBiMap.__doc__ = """
 Bi-bidirectional map between PDG and Corsika7 IDs.
 

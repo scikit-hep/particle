@@ -9,7 +9,7 @@ from ..converters.bimap import BiMap
 from ..pdgid import PDGID
 from . import data
 
-LHCbName2PDGIDBiMap = BiMap(
+LHCbName2PDGIDBiMap: BiMap[PDGID, str] = BiMap(
     PDGID,
     str,
     converters=(int, str),
