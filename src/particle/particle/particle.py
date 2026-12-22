@@ -80,13 +80,26 @@ for pdgid1, pdgid2 in list(_NON_UNIQUE_PDGIDS.items()):
     _NON_UNIQUE_PDGIDS[-pdgid1] = -pdgid2
     _NON_UNIQUE_PDGIDS[-pdgid2] = -pdgid1
 
-# lookup for hash and from_name which representation is the preferred one
+# lookup for hash and from_nucleus_info which representation is the preferred one
 # this results in the "bag-of-quarks" representation
 _PREFERRED_PDGID = {}
 for pdgid1, pdgid2 in _NON_UNIQUE_PDGIDS.items():
     sign = -1 if pdgid1 < 0 else 1
     _PREFERRED_PDGID[pdgid1] = sign * min(abs(pdgid1), abs(pdgid2))
     _PREFERRED_PDGID[pdgid2] = _PREFERRED_PDGID[pdgid1]
+
+# Preferred PDG IDs when Particle.from_name matches multiple table entries.
+# For the psi states, the older 9XXXXXX PDG IDs are preferred while the PDG
+# mass/width table still attaches measured properties to them.
+_PREFERRED_NAME_PDGIDS: dict[str, int] = {
+    "p": 2212,
+    "n": 2112,
+    "p~": -2212,
+    "n~": -2112,
+    "psi(4040)": 9000443,
+    "psi(4160)": 9010443,
+    "psi(4415)": 9020443,
+}
 
 
 def _isospin_converter(isospin: str) -> Fraction | None:
@@ -1203,23 +1216,19 @@ C (charge parity) = {C:<6}  I (isospin)       = {self.I!s:<7}  G (G-parity)     
         ParticleNotFound
             If no particle matches the input name uniquely and exactly.
         """
-        # special handling for the particles with two possible pdgids
-        if name in {"p", "n", "p~", "n~"}:
-
-            def find_preferred_id(p: Self) -> bool:
-                return int(p.pdgid) in _PREFERRED_PDGID.values()
-
-            result = next(filter(find_preferred_id, cls.finditer(name=name)), None)
-            if result is None:
-                raise ParticleNotFound(f"Could not find name {name!r}")
-            return result
-        try:
-            (particle,) = cls.finditer(
-                name=name
-            )  # throws an error if < 1 or > 1 particle is found
-            return particle
-        except ValueError:
-            raise ParticleNotFound(f"Could not find name {name!r}") from None
+        matches = cls.findall(name=name)
+        if not matches:
+            raise ParticleNotFound(f"Could not find name {name!r}")
+        if len(matches) == 1:
+            return matches[0]
+        if (preferred := _PREFERRED_NAME_PDGIDS.get(name)) is not None:
+            for p in matches:
+                if int(p.pdgid) == preferred:
+                    return p
+        pdgids = ", ".join(str(int(p.pdgid)) for p in matches)
+        raise ParticleNotFound(
+            f"Name {name!r} matches {len(matches)} particles ({pdgids}); use Particle.from_pdgid"
+        )
 
     @classmethod
     def from_evtgen_name(cls, name: str) -> Self:

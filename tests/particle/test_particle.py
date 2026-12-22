@@ -893,6 +893,49 @@ def test_from_name_non_unique_pdgids(name: str, pdgid: int) -> None:
     assert p.pdgid == pdgid
 
 
+@pytest.mark.parametrize(
+    ("name", "pdgid"),
+    [
+        pytest.param("psi(4040)", 9000443, id="psi(4040)"),
+        pytest.param("psi(4160)", 9010443, id="psi(4160)"),
+        pytest.param("psi(4415)", 9020443, id="psi(4415)"),
+    ],
+)
+def test_from_name_duplicate_psi_pdgids(name: str, pdgid: int) -> None:
+    """
+    Test that Particle.from_name works for psi states that appear with both old and new PDG IDs,
+    returning the PDG ID that carries the measured mass and width.
+    """
+
+    p = Particle.from_name(name)
+    assert p.name == name
+    assert p.pdgid == pdgid
+    assert p.mass is not None
+
+
+def test_from_name_ambiguous_raises_informative_error() -> None:
+    """
+    from_name reports matching PDG IDs when a name matches multiple particles.
+    """
+    import io
+
+    ambiguous_csv = (
+        "ID,Mass,MassUpper,MassLower,Width,WidthUpper,WidthLower,"
+        "I,G,P,C,Anti,Charge,Rank,Status,Name,Quarks,Latex\n"
+        "9900001,-1,-1,-1,-1,-1,-1,5,5,5,5,0,50,0,0,custom_state,,custom\n"
+        "9900002,-1,-1,-1,-1,-1,-1,5,5,5,5,0,50,0,0,custom_state,,custom\n"
+    )
+    try:
+        Particle.load_table(io.StringIO(ambiguous_csv), _name="ambiguous_test.csv")
+        with pytest.raises(
+            ParticleNotFound,
+            match=r"Name 'custom_state' matches 2 particles \(9900001, 9900002\); use Particle\.from_pdgid",
+        ):
+            Particle.from_name("custom_state")
+    finally:
+        Particle.load_table()  # restore global state
+
+
 @pytest.mark.parametrize("sign", [1, -1])
 def test_particle_hash(sign: int) -> None:
     proton1 = Particle.from_pdgid(sign * 2212)
