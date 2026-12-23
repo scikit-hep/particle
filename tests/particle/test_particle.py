@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import re
 from fractions import Fraction
+from io import StringIO
 
 import pytest
 from hepunits import meter, second
@@ -424,6 +425,17 @@ def test_explicit_table_loading() -> None:
     assert Particle.table_loaded()
     assert len(Particle.table_names()) == 1
     assert Particle.all() is not None
+
+
+def test_load_table_from_unnamed_stream() -> None:
+    class LocalParticle(Particle):
+        pass
+
+    stream = StringIO((data.basepath / "particle2026.csv").read_text())
+    LocalParticle.load_table(stream)
+
+    assert LocalParticle.from_pdgid(22).name == "gamma"
+    assert len(LocalParticle.table_names()) == 1
 
 
 def test_all_particles_are_loaded() -> None:
