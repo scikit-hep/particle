@@ -585,7 +585,7 @@ class Particle:
                 cls.load_table(fb, append=True, _name="nuclei2026.csv")
             return
         if isinstance(filename, HasRead):
-            tmp_name = _name or filename.name
+            tmp_name = _name or getattr(filename, "name", None)
             cls._table_names.append(tmp_name or f"{filename!r} {len(cls._table_names)}")
             open_file = filename
         elif isinstance(filename, HasOpen):
