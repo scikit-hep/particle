@@ -11,7 +11,6 @@ __lazy_modules__ = {
     "csv",
     "warnings",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}",
-    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.exceptions",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
 }
 
@@ -252,6 +251,13 @@ def DirectionalMaps(
     )
 
 
+class _MissingMappingIDError(MatchingIDNotFound, KeyError):
+    """Preserve the converter error while signaling a missing Mapping key."""
+
+    def __str__(self) -> str:
+        return MatchingIDNotFound.__str__(self)
+
+
 class DirectionalMap(Mapping[A, B], Generic[A, B]):
     # pylint: disable-next=redefined-builtin
     def __init__(self, name_A: str, name_B: str, map: dict[A, B]) -> None:
@@ -276,7 +282,7 @@ class DirectionalMap(Mapping[A, B], Generic[A, B]):
             return self._map[value]
         except KeyError:
             msg = f"Matching {self.name_A}->{self.name_B} for input {value} not found !"
-            raise MatchingIDNotFound(msg) from None
+            raise _MissingMappingIDError(msg) from None
 
     def __iter__(self) -> Iterator[A]:
         return iter(self._map)
