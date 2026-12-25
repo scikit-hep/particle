@@ -11,7 +11,6 @@ __lazy_modules__ = {
     "csv",
     "warnings",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}",
-    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.exceptions",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
 }
 
