@@ -304,7 +304,7 @@ def test_charge_consistency() -> None:
 def test_P_consistency_mesons() -> None:
     """
     The parity quantum number is stored in the (curated) data CSV files.
-    For unflavoured mesons it can be calculated as P = (-1)^(L+1),
+    For unflavoured quark-antiquark mesons it can be calculated as P = (-1)^(L+1),
     and this relation can be checked against the CSV data.
 
     Note: mesons with PDGIDs of the kind 9XXXXXX (N=9) are not experimentally
@@ -316,6 +316,8 @@ def test_P_consistency_mesons() -> None:
 
         if p.pdgid == 22:  # Special case of the photon
             assert p.P == -1
+        elif p.pdgid.is_tetraquark:
+            assert p.L is None
         else:
             assert (-1) ** (p.L + 1) == p.P  # type: ignore[operator]
 
