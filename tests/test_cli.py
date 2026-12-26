@@ -37,6 +37,12 @@ def test_search_unknown_pdgid() -> None:
     assert "not found" in result.stdout.lower()
 
 
+def test_search_zero_pdgid() -> None:
+    result = run_cli("search", "0")
+    assert result.returncode == 1
+    assert result.stdout.strip() == "Particle 0 not found."
+
+
 def test_search_unknown_name() -> None:
     result = run_cli("search", "NoSuchParticle")
     assert result.returncode == 1
