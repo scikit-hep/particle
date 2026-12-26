@@ -871,6 +871,21 @@ def test_JSL_badly_known_mesons() -> None:
     assert l_spin(PDGIDs.f_4_2300) is None
 
 
+def test_JSL_tetraquarks() -> None:
+    for pid in (
+        PDGIDs.Tcc1_3900_0,
+        PDGIDs.Tcc1_3900_plus,
+        PDGIDs.AntiTcc1_3900_minus,
+        PDGIDs.Tbb1_10610_0,
+    ):
+        assert J(pid) == 1
+        assert j_spin(pid) == 3
+        assert S(pid) is None
+        assert L(pid) is None
+        assert s_spin(pid) is None
+        assert l_spin(pid) is None
+
+
 def test_J_non_mesons() -> None:
     # TODO:  test special particles, supersymmetric particles, R-hadrons, nuclei and pentaquarks
     _J_eq_0 = (PDGIDs.SD0, PDGIDs.STildeL, PDGIDs.CTildeR)

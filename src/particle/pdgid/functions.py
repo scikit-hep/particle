@@ -879,10 +879,11 @@ def S(pdgid: PDGID_TYPE) -> int | None:
     Notes
     -----
     - This is valid for mesons only. None is returned otherwise.
+    - Tetraquark IDs encode only J, so None is returned.
     - Mesons with PDGIDs of the kind 9XXXXXX (N=9) are not experimentally well-known particles
       and None is returned too.
     """
-    if not is_meson(pdgid):
+    if not is_meson(pdgid) or is_tetraquark(pdgid):
         return None
 
     if (abspid(pdgid) // 1000000) % 10 == 9:
@@ -911,6 +912,7 @@ def s_spin(pdgid: PDGID_TYPE) -> int | None:
     Notes
     -----
     - This is valid for mesons only. None is returned otherwise.
+    - Tetraquark IDs encode only J, so None is returned.
     - Mesons with PDGIDs of the kind 9XXXXXX (N=9) are not experimentally well-known particles
       and None is returned too.
     """
@@ -925,10 +927,11 @@ def L(pdgid: PDGID_TYPE) -> int | None:
     Notes
     -----
     - This is valid for mesons only. None is returned otherwise.
+    - Tetraquark IDs encode only J, so None is returned.
     - Mesons with PDGIDs of the kind 9XXXXXX (N=9) are not experimentally well-known particles
       and None is returned too.
     """
-    if not is_meson(pdgid):
+    if not is_meson(pdgid) or is_tetraquark(pdgid):
         return None
 
     if (abspid(pdgid) // 1000000) % 10 == 9:
@@ -962,6 +965,7 @@ def l_spin(pdgid: PDGID_TYPE) -> int | None:
     Notes
     -----
     - This is valid for mesons only. None is returned otherwise.
+    - Tetraquark IDs encode only J, so None is returned.
     - Mesons with PDGIDs of the kind 9XXXXXX (N=9) are not experimentally well-known particles
       and None is returned too.
     """
