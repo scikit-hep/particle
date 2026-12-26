@@ -58,10 +58,10 @@ def main() -> None:
             try:
                 value = int(cand)
             except ValueError:
-                value = 0
+                value = None
 
             try:
-                if value:
+                if value is not None:
                     particles = [Particle.from_pdgid(value)]
                 else:
                     particles = Particle.findall(cand)
