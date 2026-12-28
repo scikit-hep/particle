@@ -977,3 +977,10 @@ def test_Z() -> None:
         assert Z(pid) == z
     for pid in _non_nuclei:
         assert Z(pid) is None
+
+
+def test_three_charge_doubly_charged_and_dark() -> None:
+    assert three_charge(38) == 6
+    assert three_charge(52) == 0
+    assert three_charge(53) == 0
+    assert three_charge(54) == 0
