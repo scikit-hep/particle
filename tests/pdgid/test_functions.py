@@ -984,8 +984,3 @@ def test_three_charge_doubly_charged_and_dark() -> None:
     assert three_charge(52) == 0
     assert three_charge(53) == 0
     assert three_charge(54) == 0
-
-
-
-
-
