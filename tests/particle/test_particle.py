@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import re
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
 from hepunits import meter, second
@@ -424,6 +425,40 @@ def test_explicit_table_loading() -> None:
     assert Particle.table_loaded()
     assert len(Particle.table_names()) == 1
     assert Particle.all() is not None
+
+
+def test_failed_replace_keeps_loaded_particle_table(tmp_path: Path) -> None:
+    class LocalParticle(Particle):
+        pass
+
+    LocalParticle.load_table()
+    original_names = LocalParticle.table_names()
+    original_particle = LocalParticle.from_pdgid(22)
+
+    with pytest.raises(FileNotFoundError):
+        LocalParticle.load_table(tmp_path / "missing.csv")
+
+    assert LocalParticle.table_names() == original_names
+    assert LocalParticle.from_pdgid(22) is original_particle
+
+
+def test_failed_append_keeps_loaded_particle_table(tmp_path: Path) -> None:
+    class LocalParticle(Particle):
+        pass
+
+    LocalParticle.load_table()
+    original_names = LocalParticle.table_names()
+    original_particle = LocalParticle.from_pdgid(1)
+    # One valid row gets parsed before the truncated second row raises.
+    rows = (data.basepath / "particle2026.csv").read_text().splitlines()
+    path = tmp_path / "truncated.csv"
+    path.write_text("\n".join([*rows[:3], "2,0"]) + "\n", encoding="utf-8")
+
+    with pytest.raises(TypeError):
+        LocalParticle.load_table(path, append=True)
+
+    assert LocalParticle.table_names() == original_names
+    assert LocalParticle.from_pdgid(1) is original_particle
 
 
 def test_all_particles_are_loaded() -> None:

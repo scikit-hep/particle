@@ -561,6 +561,7 @@ class Particle:
 
         A parameter is also included that should be considered private for now. It is _name, which
         will override the filename for the stored filename in _table_names.
+        A failed custom file load leaves the previously loaded data unchanged.
         """
 
         if append and not cls.table_loaded():
@@ -568,15 +569,6 @@ class Particle:
             if filename is None:
                 # Default data already loaded; nothing more to do.
                 return
-        elif not append:
-            cls._table = []
-            cls._hash_table = {}
-            cls._table_names = []
-
-        # Tell MyPy that this is true
-        assert cls._table is not None
-        assert cls._hash_table is not None
-        assert cls._table_names is not None
 
         if filename is None:
             with data.basepath.joinpath("particle2026.csv").open() as fa:
@@ -584,15 +576,20 @@ class Particle:
             with data.basepath.joinpath("nuclei2026.csv").open() as fb:
                 cls.load_table(fb, append=True, _name="nuclei2026.csv")
             return
+
+        # Stage changes so opening or parsing a custom file cannot invalidate
+        # the currently loaded particle table.
+        hash_table = (cls._hash_table or {}).copy() if append else {}
+        table_names = (cls._table_names or []).copy() if append else []
         if isinstance(filename, HasRead):
             tmp_name = _name or filename.name
-            cls._table_names.append(tmp_name or f"{filename!r} {len(cls._table_names)}")
+            table_names.append(tmp_name or f"{filename!r} {len(table_names)}")
             open_file = filename
         elif isinstance(filename, HasOpen):
-            cls._table_names.append(str(filename))
+            table_names.append(str(filename))
             open_file = filename.open()
         else:
-            cls._table_names.append(str(filename))
+            table_names.append(str(filename))
             assert not isinstance(filename, Traversable)
             open_file = open(filename, encoding="utf_8")  # noqa: SIM115
 
@@ -625,9 +622,11 @@ class Particle:
                     )
 
                     # Replace the previous value if it exists
-                    cls._hash_table[value] = p
+                    hash_table[value] = p
 
-        cls._table = sorted(cls._hash_table.values())
+        cls._table = sorted(hash_table.values())
+        cls._hash_table = hash_table
+        cls._table_names = table_names
 
     # The following __le__ and __eq__ needed for total ordering (sort, etc)
 
