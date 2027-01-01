@@ -10,10 +10,12 @@ Class representing a Pythia ID.
 from __future__ import annotations
 
 __lazy_modules__ = {
+    f"{(__spec__.parent or '').rsplit('.', 1)[0]}.exceptions",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}.pdgid",
     f"{(__spec__.parent or '').rsplit('.', 1)[0]}.typing",
 }
 
+from ..exceptions import MatchingIDNotFound
 from ..mcid import MCParticleID
 from ..pdgid import PDGID
 from ..typing import Self
@@ -29,6 +31,11 @@ _pdgid_to_pythiaid = {
 }
 _pythiaid_to_pdgid = {v: k for k, v in _pdgid_to_pythiaid.items()}
 
+# An identity conversion would reuse another meson's ID. Keep explicit
+# mappings in both directions for IDs common to both sets (e.g. 10221).
+_reserved_pythia_ids = _pythiaid_to_pdgid.keys() - _pdgid_to_pythiaid.keys()
+_reserved_pdg_ids = _pdgid_to_pythiaid.keys() - _pythiaid_to_pdgid.keys()
+
 
 class PythiaID(MCParticleID):
     """
@@ -36,7 +43,9 @@ class PythiaID(MCParticleID):
 
     Pythia IDs are identical to PDG IDs apart from a few legacy numberings
     of light scalar mesons, hence conversions are done algorithmically
-    rather than via an explicit conversion table.
+    rather than via an explicit conversion table. If the same number
+    already identifies another meson in the target scheme and there is
+    no explicit mapping, conversion raises `MatchingIDNotFound`.
 
     Examples
     --------
@@ -59,14 +68,20 @@ class PythiaID(MCParticleID):
         """
         Convert to the matching PDGID.
         """
-        return PDGID(_pythiaid_to_pdgid.get(int(self), int(self)))
+        pid = int(self)
+        if pid in _reserved_pdg_ids:
+            raise MatchingIDNotFound(f"Non-existent PDGID for input PythiaID {pid}!")
+        return PDGID(_pythiaid_to_pdgid.get(pid, pid))
 
     @classmethod
     def from_pdgid(cls: type[Self], pdgid: int) -> Self:
         """
         Constructor from a PDGID.
         """
-        return cls(_pdgid_to_pythiaid.get(int(pdgid), int(pdgid)))
+        pid = int(pdgid)
+        if pid in _reserved_pythia_ids:
+            raise MatchingIDNotFound(f"Non-existent PythiaID for input PDGID {pid}!")
+        return cls(_pdgid_to_pythiaid.get(pid, pid))
 
     def __neg__(self) -> Self:
         return self.__class__(-int(self))
