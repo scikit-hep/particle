@@ -55,7 +55,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
 
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Test package
         run: uvx nox -s tests --force-python=${{ matrix.python-version }}
@@ -81,7 +81,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install package
         run: uv pip install --system -e .[test]
@@ -100,7 +100,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: wntrblm/nox@2026.10.20
+      - uses: wntrblm/nox@2026.12.24
         with:
           python-versions: "3.11"
 
